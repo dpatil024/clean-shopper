@@ -1,9 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PreferencesPanel from './PreferencesPanel'
 import { SAMPLE_PREFERENCE_CATEGORIES } from '../lib/sample-data'
+import { loadPreferences, savePreferences } from '../lib/preferences-storage'
 
 export default function PreferencesPage({ onHome }) {
-  const [categories, setCategories] = useState(SAMPLE_PREFERENCE_CATEGORIES)
+  const [categories, setCategories] = useState(() => loadPreferences(SAMPLE_PREFERENCE_CATEGORIES))
+  const [status, setStatus] = useState('')
+
+  useEffect(() => {
+    savePreferences(categories)
+  }, [categories])
+
+  // Returns false when there is nothing to add, so the panel can keep the typed text.
+  function handleAdd(categoryId, value) {
+    const label = value.trim()
+    if (!label) return false
+    const id = label.toLowerCase()
+    const category = categories.find((entry) => entry.id === categoryId)
+    if (category.items.some((item) => item.label.toLowerCase() === id)) {
+      setStatus(`${label} is already on the list.`)
+      return false
+    }
+    setCategories((current) =>
+      current.map((entry) =>
+        entry.id === categoryId
+          ? { ...entry, items: [...entry.items, { id, label }] }
+          : entry,
+      ),
+    )
+    setStatus(`${label} added and saved.`)
+    return true
+  }
 
   function handleRemove(categoryId, itemId) {
     setCategories((current) =>
@@ -34,9 +61,14 @@ export default function PreferencesPage({ onHome }) {
         categories={categories.map((category) => ({
           label: category.label,
           items: category.items,
+          onAdd: (value) => handleAdd(category.id, value),
           onRemove: (itemId) => handleRemove(category.id, itemId),
         }))}
       />
+
+      <p role="status" className="text-xs text-ink-soft">
+        {status}
+      </p>
     </div>
   )
 }

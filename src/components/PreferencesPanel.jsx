@@ -1,4 +1,11 @@
+import Button from './Button'
 import PreferenceTag from './PreferenceTag'
+
+function handleSubmit(event, onAdd) {
+  event.preventDefault()
+  const form = event.currentTarget
+  if (onAdd(new FormData(form).get('item'))) form.reset()
+}
 
 export default function PreferencesPanel({ categories }) {
   return (
@@ -24,6 +31,24 @@ export default function PreferencesPanel({ categories }) {
             </div>
           ) : (
             <p className="text-xs text-ink-soft">Nothing saved yet.</p>
+          )}
+          {category.onAdd && (
+            <form
+              onSubmit={(event) => handleSubmit(event, category.onAdd)}
+              className="flex max-w-sm items-center gap-2"
+            >
+              <input
+                name="item"
+                type="text"
+                maxLength={40}
+                aria-label={`Add to ${category.label}`}
+                placeholder="Type to add"
+                className="min-w-0 flex-1 rounded-pill border border-muted bg-panel px-4 py-2 text-sm text-ink placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              />
+              <Button variant="secondary" type="submit">
+                Add
+              </Button>
+            </form>
           )}
         </div>
       ))}

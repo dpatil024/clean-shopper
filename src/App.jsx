@@ -128,7 +128,7 @@ function App() {
         aria-label="Main"
         className="border-b border-border bg-panel px-6 py-3"
       >
-        <div className="mx-auto flex max-w-5xl items-center gap-1">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = !selectedProductId && activePage === item.id
             return (
@@ -137,7 +137,7 @@ function App() {
                 type="button"
                 onClick={() => handleNavigate(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`rounded-pill px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                className={`whitespace-nowrap rounded-pill px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                   isActive
                     ? 'bg-surface text-ink'
                     : 'text-ink-soft hover:text-ink'

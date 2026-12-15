@@ -3,18 +3,18 @@ import Button from './Button'
 const STEPS = [
   {
     label: 'Step one',
-    title: 'Tell us what to watch for',
-    body: 'Ingredients to avoid, brands you already trust, certifications you care about — saved once.',
+    title: 'Note what you care about',
+    body: 'Ingredients to avoid, brands you already trust, certifications you look for — saved on your device.',
   },
   {
     label: 'Step two',
-    title: 'Browse with your standards applied',
-    body: 'Every product you look at is checked against what you told us, automatically.',
+    title: 'Browse with clear verdicts',
+    body: 'Every product shows a verdict and the reasons behind it, so you can see why.',
   },
   {
     label: 'Step three',
-    title: 'Build a list you trust',
-    body: 'Save what fits, compare what doesn’t, and shop knowing it already passed your bar.',
+    title: 'Compare, ask and build a list',
+    body: 'Compare products side by side, ask about ingredients, and save what fits to your list.',
   },
 ]
 
